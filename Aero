@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <!-- SEO Meta -->
+    <title>Aero Club Apóstoles | Desde 1944 | Misiones, Argentina</title>
+    <meta name="description" content="Aero Club Apóstoles, fundado en 1944 en Misiones, Argentina. Vuelos de bautismo, eventos, flota de aeronaves y pasión por la aviación.">
+    <meta name="keywords" content="Aero Club Apóstoles, aviación, Misiones, vuelos de bautismo, Cessna, eventos aeronáuticos">
+    <meta name="robots" content="index, follow">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Aero Club Apóstoles | Desde 1944">
+    <meta property="og:description" content="Acercando la pasión por la aviación a la comunidad de Misiones, Argentina.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aeroclubapostoles.com.ar">
+    <meta property="og:image" content="https://aeroclubapostoles.com.ar/img/og-image.jpg">
+    <style>
+        /* ===== RESET Y VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --celeste: #4a9bc7;
+            --celeste-claro: #6db3d9;
+            --blanco: #ffffff;
+            --azul-oscuro: #1a3a5c;
+            --azul-muy-oscuro: #0f2640;
+            --gris-claro: #f0f4f8;
+            --gris-texto: #4a5568;
+            --sombra: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --sombra-fuerte: 0 20px 50px rgba(0, 0, 0, 0.2);
+            --radio: 16px;
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--gris-texto);
+            line-height: 1.7;
+            background: var(--blanco);
+            overflow-x: hidden;
+            padding-top: 76px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26, 58, 92, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 25px rgba(0, 0, 0, 0.25);
+            height: 76px;
+            display: flex;
+            align-items: center;
+            transition: var(--transicion);
+        }
+
+        #main-header.scrolled {
+            background: rgba(15, 38, 64, 0.98);
+            height: 68px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--blanco);
+            object-fit: cover;
+            background: var(--celeste);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--blanco);
+            font-weight: 800;
+        }
+
+        .logo-text {
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .logo-text span {
+            color: var(--celeste);
+        }
+
+        /* ===== NAV ===== */
+        .main-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .main-nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transicion);
+            position: relative;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--blanco);
+            background: rgba(74, 155, 199, 0.25);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--celeste);
+            transition: var(--transicion);
+            transform: translateX(-50%);
+        }
+
+        .main-nav a:hover::after {
+            width: 60%;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--celeste);
+            color: var(--blanco);
+        }
+        .btn-primary:hover {
+            background: #3a8ab5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 155, 199, 0.4);
+        }
+
+        .btn-light {
+            background: var(--blanco);
+            color: var(--azul-oscuro);
+        }
+        .btn-light:hover {
+            background: #f0f4f8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--blanco);
+        }
+        .btn-outline:hover {
+            background: var(--blanco);
+            color: var(--azul-oscuro);
+            transform: translateY(-3px);
+        }
+
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--blanco);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: var(--transicion);
+        }
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #0f2640 0%, #1a3a5c 50%, #2c5a7a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(74, 155, 199, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(74, 155, 199, 0.08) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.06;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.3) 40px, rgba(255,255,255,0.3) 41px),
+                repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.3) 40px, rgba(255,255,255,0.3) 41px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--blanco);
+            padding: 40px 20px;
+            max-width: 800px;
+        }
+
+        .hero-logo {
+            margin-bottom: 30px;
+        }
+
+        .hero-logo img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: var(--azul-oscuro);
+            object-fit: cover;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.1;
+            background: linear-gradient(to right, #ffffff, #a0d0e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.5);
+            animation: bounceDown 2s infinite;
+            font-size: 1.8rem;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== SECCIONES ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-alt {
+            background: var(--gris-claro);
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--azul-oscuro);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gris-texto);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+
+        .section-title-line {
+            width: 70px;
+            height: 4px;
+            background: var(--celeste);
+            margin: 15px auto 0;
+            border-radius: 4px;
+        }
+
+        /* ===== HISTORIA ===== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .history-text p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        .history-text strong {
+            color: var(--azul-oscuro);
+        }
+
+        .history-timeline {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            padding: 30px 35px;
+            box-shadow: var(--sombra);
+            border-left: 4px solid var(--celeste);
+        }
+
+        .timeline-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transicion);
+            cursor: default;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-item:hover {
+            padding-left: 12px;
+            background: rgba(74, 155, 199, 0.05);
+            border-radius: 6px;
+        }
+
+        .year {
+            font-weight: 700;
+            color: var(--celeste);
+            font-size: 1.1rem;
+            min-width: 60px;
+        }
+
+        .history-gallery {
+            margin-top: 40px;
+        }
+
+        .history-gallery h3 {
+            font-size: 1.3rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--blanco);
+            padding: 35px 30px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+            text-align: center;
+            border-bottom: 4px solid var(--celeste);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--celeste), var(--celeste-claro));
+            opacity: 0;
+            transition: var(--transicion);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .service-card h3 {
+            color: var(--azul-oscuro);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gris-texto);
+        }
+
+        /* ===== FLOTA ===== */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .fleet-card {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+        }
+
+        .fleet-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .fleet-card .image {
+            height: 240px;
+            background: linear-gradient(135deg, #1a3a5c, #2c5a7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .fleet-card .body {
+            padding: 25px;
+        }
+
+        .fleet-card .body h3 {
+            color: var(--azul-oscuro);
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 8px 0 12px;
+        }
+
+        .badge-success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-warning {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        /* ===== GALERÍA ===== */
+        .gallery-tabs {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .tab-btn {
+            padding: 10px 32px;
+            border: none;
+            border-radius: 50px;
+            background: var(--blanco);
+            color: var(--gris-texto);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: var(--sombra);
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--azul-oscuro);
+            color: var(--blanco);
+        }
+
+        .gallery-content {
+            display: none;
+        }
+
+        .gallery-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .image-grid .item {
+            border-radius: var(--radio);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #1a3a5c, #2c5a7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.15);
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+
+        .image-grid .item:hover {
+            transform: scale(1.03);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .video-grid iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: var(--radio);
+            border: none;
+        }
+
+        /* ===== EVENTOS ===== */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .event-card {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+            border-left: 4px solid var(--celeste);
+        }
+
+        .event-card:hover {
+            transform: translateX(6px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .event-card .date {
+            font-size: 0.8rem;
+            color: var(--celeste);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .event-card h3 {
+            color: var(--azul-oscuro);
+            margin: 8px 0 6px;
+            font-size: 1.15rem;
+        }
+
+        /* ===== UBICACIÓN ===== */
+        .map-container {
+            border-radius: var(--radio);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 420px;
+            border: none;
+            display: block;
+        }
+
+        .map-container .direccion {
+            background: var(--blanco);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: var(--blanco);
+            padding: 35px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+        }
+
+        .contact-info .item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .contact-info .item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-info .item .icon {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .contact-form {
+            background: var(--blanco);
+            padding: 35px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            color: var(--azul-oscuro);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+            background: var(--gris-claro);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--celeste);
+            outline: none;
+            background: var(--blanco);
+            box-shadow: 0 0 0 4px rgba(74, 155, 199, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--azul-muy-oscuro);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-content p {
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: var(--transicion);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-links a:hover {
+            color: var(--blanco);
+            background: rgba(74, 155, 199, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            color: var(--blanco);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+            transition: var(--transicion);
+            z-index: 999;
+            border: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 68px;
+            }
+
+            #main-header {
+                height: 68px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .main-nav {
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: var(--azul-muy-oscuro);
+                padding: 20px;
+                transform: translateY(-120%);
+                transition: var(--transicion);
+                box-shadow: var(--sombra-fuerte);
+                border-radius: 0 0 20px 20px;
+                max-height: calc(100vh - 68px);
+                overflow-y: auto;
+            }
+
+            .main-nav.open {
+                transform: translateY(0);
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 14px 20px;
+                font-size: 1rem;
+                border-radius: 10px;
+            }
+
+            .main-nav a::after {
+                display: none;
+            }
+
+            .logo-text {
+                font-size: 0.95rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .fleet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .whatsapp-float {
+                width: 54px;
+                height: 54px;
+                font-size: 1.6rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .header-actions .btn-sm {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons .btn {
+                padding: 10px 24px;
+                font-size: 0.85rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="main-header">
+        <div class="container header-container">
+            <a href="#inicio" class="logo">
+                <div class="logo-img">✈</div>
+                <span class="logo-text">Aero Club <span>Apóstoles</span></span>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#flota">Flota</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#eventos">Eventos</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#contacto" class="btn btn-primary btn-sm">✈ Reservar</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menú móvil">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="inicio" class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3a5c' width='100' height='100'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3E✈%3C/text%3E%3C/svg%3E" alt="Aero Club Apóstoles">
+            </div>
+            <div class="hero-badge">✈ Fundado en 1944</div>
+            <h1 class="hero-title">Aero Club Apóstoles</h1>
+            <p class="hero-subtitle">"Desde 1944 acercando la pasión por la aviación a la comunidad."</p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn btn-light">📩 Contacto</a>
+                <a href="#servicios" class="btn btn-primary">✈ Reservar Vuelo</a>
+            </div>
+        </div>
+        <div class="hero-scroll">⌄</div>
+    </section>
+
+    <!-- ===== HISTORIA ===== -->
+    <section id="historia" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Ocho décadas de pasión por la aviación en Misiones</p>
+
+            <div class="history-grid">
+                <div class="history-text">
+                    <p><strong>Aero Club Apóstoles</strong> fue fundado en <strong>1944</strong> en la ciudad de Apóstoles, Misiones, Argentina. Desde sus inicios, ha sido un pilar en la promoción de la aviación civil, formando pilotos y acercando el sueño de volar a toda la comunidad.</p>
+                    <p>Con más de 80 años de trayectoria, el club ha evolucionado manteniendo su esencia: la <strong>pasión por el vuelo</strong>, la <strong>seguridad</strong> y el espíritu de camaradería. Nuestras instalaciones, ubicadas después del túnel del viaducto de Apóstoles, sobre la calle Teniente Espinosa, han sido testigo de innumerables historias y logros que han marcado la aviación regional.</p>
+                    <p>Hoy seguimos comprometidos con la <strong>formación de nuevos pilotos</strong> y la <strong>promoción de la aviación</strong> como herramienta de desarrollo y conexión para nuestra comunidad.</p>
+                </div>
+                <div class="history-timeline">
+                    <div class="timeline-item"><span class="year">1944</span> Fundación del Aero Club</div>
+                    <div class="timeline-item"><span class="year">1950</span> Primer vuelo de instrucción</div>
+                    <div class="timeline-item"><span class="year">1970</span> Ampliación de pista y hangares</div>
+                    <div class="timeline-item"><span class="year">1990</span> Incorporación de la Cessna 150</div>
+                    <div class="timeline-item"><span class="year">2024</span> 80 años de historia aeronáutica</div>
+                </div>
+            </div>
+
+            <div class="history-gallery">
+                <h3>📸 Galería Histórica</h3>
+                <div class="image-grid">
+                    <div class="item">🛩️</div>
+                    <div class="item">📜</div>
+                    <div class="item">✈️</div>
+                    <div class="item">🏆</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICIOS ===== -->
+    <section id="servicios" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Experiencias únicas para todos los amantes de la aviación</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="icon">✈️</span>
+                    <h3>Vuelos de Bautismo</h3>
+                    <p>Experimentá la emoción de volar con instructores calificados. Una experiencia inolvidable para toda la familia.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">🎪</span>
+                    <h3>Eventos Aeronáuticos</h3>
+                    <p>Organizamos encuentros, exhibiciones y jornadas de puertas abiertas para promover la aviación.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">🌟</span>
+                    <h3>Actividades de Promoción</h3>
+                    <p>Charlas, talleres y programas educativos para inspirar a nuevas generaciones de pilotos.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">🚶</span>
+                    <h3>Visitas Guiadas</h3>
+                    <p>Recorré nuestras instalaciones, conocé la historia y la operación del club con guías especializados.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">🛩️</span>
+                    <h3>Experiencias de Vuelo</h3>
+                    <p>Desde paseos panorámicos hasta vuelos de entrenamiento, adaptados a todos los niveles.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">🛠️</span>
+                    <h3>Mantenimiento Aeronáutico</h3>
+                    <p>Taller propio con técnicos especializados para garantizar la seguridad de nuestra flota.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FLOTA ===== -->
+    <section id="flota" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Flota</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Aeronaves que nos acompañan en cada vuelo</p>
+
+            <div class="fleet-grid">
+                <div class="fleet-card">
+                    <div class="image">✈️</div>
+                    <div class="body">
+                        <h3>Cessna 150</h3>
+                        <span class="badge badge-success">✅ Operativo</span>
+                        <p>Entrenador clásico, ideal para vuelos de instrucción y bautismo. Confiable, ágil y perfecto para aprender a volar.</p>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <div class="image">🛩️</div>
+                    <div class="body">
+                        <h3>Cessna 172</h3>
+                        <span class="badge badge-warning">⏳ Fuera de Servicio</span>
+                        <p>Ícono de la aviación general. Actualmente en proceso de restauración y puesta a punto para volver a volar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALERÍA ===== -->
+    <section id="galeria" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Galería Multimedia</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Imágenes y videos que capturan la esencia del Aero Club</p>
+
+            <div class="gallery-tabs">
+                <button class="tab-btn active" data-tab="fotos">📸 Fotos</button>
+                <button class="tab-btn" data-tab="videos">🎥 Videos</button>
+            </div>
+
+            <div id="gallery-fotos" class="gallery-content active">
+                <div class="image-grid">
+                    <div class="item">✈️</div>
+                    <div class="item">🛩️</div>
+                    <div class="item">🌅</div>
+                    <div class="item">🏛️</div>
+                </div>
+            </div>
+
+            <div id="gallery-videos" class="gallery-content">
+                <div class="video-grid">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 1" allowfullscreen loading="lazy"></iframe>
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 2" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EVENTOS ===== -->
+    <section id="eventos" class="section">
+        <div class="container">
+            <h2 class="section-title">Eventos y Noticias</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Mantente informado sobre nuestras próximas actividades</p>
+
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="date">📅 Próximo evento</div>
+                    <h3>✈️ Jornada de Puertas Abiertas</h3>
+                    <p>Visita nuestras instalaciones, conocé las aeronaves y viví la experiencia de la aviación de cerca.</p>
+                </div>
+                <div class="event-card">
+                    <div class="date">📅 Inscripciones abiertas</div>
+                    <h3>🎓 Curso de Piloto Privado</h3>
+                    <p>Formación teórica y práctica para obtener tu licencia de piloto. Nueva camada 2026.</p>
+                </div>
+                <div class="event-card">
+                    <div class="date">📅 Próximamente</div>
+                    <h3>🛩️ Exhibición Aérea</h3>
+                    <p>Espectáculo con acrobacias, vuelos de bautismo y actividades para toda la familia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== UBICACIÓN ===== -->
+    <section id="ubicacion" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Ubicación</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Encontrános en Apóstoles, Misiones</p>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.123456789012!2d-55.7567!3d-27.9142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDU0JzUxLjEiUyA1NcKwNDUnMjQuMCJX!5e0!3m2!1ses!2sar!4v1610000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div class="direccion">
+                    <span>📍</span>
+                    <span>Después del túnel del viaducto, Calle Teniente Espinosa, Apóstoles, Misiones, Argentina.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="section">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="section-title-line"></div>
+            <p class="section-subtitle">Comunicate con nosotros, estamos para ayudarte</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="item">
+                        <span class="icon">📞</span>
+                        <span><strong>Teléfono</strong><br>+54 9 3758 52 85 54</span>
+                    </div>
+                    <div class="item">
+                        <span class="icon">✉️</span>
+                        <span><strong>Email</strong><br>aeroclubapostoles@gmail.com</span>
+                    </div>
+                    <div class="item">
+                        <span class="icon">📘</span>
+                        <span><strong>Facebook</strong><br>Aero Club Apóstoles</span>
+                    </div>
+                    <div class="item">
+                        <span class="icon">📸</span>
+                        <span><strong>Instagram</strong><br>@aeroclubapostoles</span>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" placeholder="+54 3758 00-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">✈ Enviar mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-content">
+            <p>✈ Desde 1944 acercando la pasión por la aviación a la comunidad.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">👥</a>
+                <a href="#" aria-label="Instagram">📸</a>
+                <a href="#" aria-label="WhatsApp">📱</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== WHATSAPP FLOTANTE ===== -->
+    <a href="https://wa.me/5493758528554" class="whatsapp-float" target="_blank" aria-label="WhatsApp">💬</a>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ===== MENÚ HAMBURGUESA =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('open');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('open');
+            });
+        });
+
+        // ===== HEADER SCROLL =====
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ===== NAV ACTIVO =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.main-nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== GALERÍA TABS =====
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const galleryContents = {
+            fotos: document.getElementById('gallery-fotos'),
+            videos: document.getElementById('gallery-videos')
+        };
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const tab = this.dataset.tab;
+                Object.keys(galleryContents).forEach(key => {
+                    galleryContents[key].classList.remove('active');
+                });
+                galleryContents[tab].classList.add('active');
+            });
+        });
+
+        // ===== FORMULARIO =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            if (!nombre || !email || !mensaje) {
+                alert('⚠️ Por favor, completá todos los campos obligatorios.');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                alert('⚠️ Por favor, ingresá un correo electrónico válido.');
+                return;
+            }
+
+            alert('✅ ¡Mensaje enviado con éxito! Nos comunicaremos a la brevedad.');
+            this.reset();
+        });
+
+        // ===== SCROLL SUAVE PARA ENLACES =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
